@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { repo } from '../../lib/repo/index.js';
+import { useSeo } from '../../lib/useSeo.js';
 import Dashboard from './Dashboard.jsx';
 import Login from './Login.jsx';
 import '../../styles/admin.css';
 
 export default function Admin() {
+  useSeo({ path: '/admin', title: 'Administrar tienda | Chilling', description: 'Panel privado de Chilling.', noindex: true });
   const [session, setSession] = useState({ status: 'checking' });
 
   async function check() {

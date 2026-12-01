@@ -4,6 +4,9 @@ import { ArrowLeft, CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { useCart } from '../context/CartContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/format.js';
+import { repo } from '../lib/repo/index.js';
+import { breadcrumbJsonLd, productDescription, productJsonLd } from '../lib/seo.js';
+import { SITE_URL, useSeo } from '../lib/useSeo.js';
 import ProductPhoto from '../components/ProductPhoto.jsx';
 import QtyStepper from '../components/QtyStepper.jsx';
 
@@ -21,8 +24,28 @@ function Options({ legend, name, options, value, onChange }) {
   );
 }
 
+function MissingProductSeo({ id }) {
+  useSeo({
+    path: `/producto/${encodeURIComponent(id)}`,
+    title: 'Prenda no disponible | Chilling',
+    description: 'Esta prenda ya no está en el catálogo de Chilling.',
+    noindex: true,
+  });
+  return null;
+}
+
 function ProductView({ product }) {
   const { add } = useCart();
+  useSeo({
+    path: `/producto/${product.id}`,
+    title: `${product.name} | Chilling Valledupar`,
+    description: productDescription(product),
+    image: product.images[0] ? repo.imageUrl(product.images[0]) : undefined,
+    imageAlt: product.name,
+    type: 'product',
+    price: product.price,
+    jsonLd: [productJsonLd(product, SITE_URL, repo.imageUrl), breadcrumbJsonLd(product, SITE_URL)],
+  });
   const only = (list) => (list.length === 1 ? list[0] : '');
   const [photo, setPhoto] = useState(0);
   const [size, setSize] = useState(() => only(product.sizes));
@@ -128,14 +151,6 @@ export default function Product() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  useEffect(() => {
-    if (!product) return undefined;
-    document.title = `${product.name} | Chilling`;
-    return () => {
-      document.title = 'Chilling | Bodys, tops y básicos';
-    };
-  }, [product]);
-
   return (
     <div className="wrap product-page">
       <Link to="/#catalogo" className="back">
@@ -154,7 +169,10 @@ export default function Product() {
         (product ? (
           <ProductView key={product.id} product={product} />
         ) : (
-          <p className="empty">Esta prenda ya no está en el catálogo.</p>
+          <>
+            <MissingProductSeo id={id} />
+            <p className="empty">Esta prenda ya no está en el catálogo.</p>
+          </>
         ))}
     </div>
   );

@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/format.js';
+import { HOME_DESCRIPTION, HOME_TITLE, organizationJsonLd } from '../lib/seo.js';
+import { SITE_URL, useSeo } from '../lib/useSeo.js';
 import ProductPhoto from '../components/ProductPhoto.jsx';
 
 function ProductCard({ product }) {
@@ -72,7 +74,10 @@ function CatalogBody({ status, products, visible, reload }) {
   );
 }
 
+const HOME_JSON_LD = [organizationJsonLd(SITE_URL)];
+
 export default function Home() {
+  useSeo({ title: HOME_TITLE, description: HOME_DESCRIPTION, jsonLd: HOME_JSON_LD });
   const { status, products, reload } = useStore();
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
@@ -96,7 +101,7 @@ export default function Home() {
       <Hero product={heroProduct} />
 
       <section id="catalogo" className="wrap catalog" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">Catálogo</h2>
+        <h2 id="catalog-title">Catálogo de bodys, tops y básicos</h2>
         {categories.length > 1 && (
           <div className="chips" role="group" aria-label="Filtrar por categoría">
             {[null, ...categories].map((category) => (
