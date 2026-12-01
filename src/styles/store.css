@@ -262,6 +262,50 @@ html {
   max-width: 480px;
 }
 
+.gallery {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.gallery img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pill);
+  background: rgb(253 253 251 / 0.9);
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+}
+
+.gallery-prev {
+  left: 0.5rem;
+}
+
+.gallery-next {
+  right: 0.5rem;
+}
+
+.gallery-count {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  border-radius: var(--pill);
+  background: rgb(253 253 251 / 0.9);
+  font-size: 0.85rem;
+}
+
 .thumbs {
   display: flex;
   gap: 0.5rem;

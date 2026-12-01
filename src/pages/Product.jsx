@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft, CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { useCart } from '../context/CartContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/format.js';
@@ -29,16 +29,59 @@ function ProductView({ product }) {
   const [color, setColor] = useState(() => only(product.colors));
   const [qty, setQty] = useState(1);
 
+  const swipeStart = useRef(null);
+  const total = product.images.length;
+
   function handleSubmit(event) {
     event.preventDefault();
     add({ productId: product.id, size, color, qty });
   }
 
+  const go = (step) => setPhoto((current) => (current + step + total) % total);
+
+  function handleKeyDown(event) {
+    if (event.key === 'ArrowLeft') go(-1);
+    if (event.key === 'ArrowRight') go(1);
+  }
+
+  function handlePointerUp(event) {
+    if (swipeStart.current === null || total < 2) return;
+    const distance = event.clientX - swipeStart.current;
+    swipeStart.current = null;
+    if (Math.abs(distance) < 40) return;
+    go(distance < 0 ? 1 : -1);
+  }
+
   return (
     <div className="product">
       <div>
-        <ProductPhoto image={product.images[photo] ?? product.images[0]} alt={product.name} eager />
-        {product.images.length > 1 && (
+        <div
+          className="gallery"
+          onKeyDown={total > 1 ? handleKeyDown : undefined}
+          onPointerDown={(event) => {
+            swipeStart.current = event.clientX;
+          }}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            swipeStart.current = null;
+          }}
+        >
+          <ProductPhoto image={product.images[photo] ?? product.images[0]} alt={`${product.name}, foto ${photo + 1} de ${Math.max(total, 1)}`} eager />
+          {total > 1 && (
+            <>
+              <button type="button" className="gallery-arrow gallery-prev" onClick={() => go(-1)} aria-label="Foto anterior">
+                <CaretLeft aria-hidden="true" />
+              </button>
+              <button type="button" className="gallery-arrow gallery-next" onClick={() => go(1)} aria-label="Foto siguiente">
+                <CaretRight aria-hidden="true" />
+              </button>
+              <p className="gallery-count" role="status">
+                {photo + 1} / {total}
+              </p>
+            </>
+          )}
+        </div>
+        {total > 1 && (
           <div className="thumbs">
             {product.images.map((image, index) => (
               <button key={image} type="button" onClick={() => setPhoto(index)} aria-pressed={photo === index} aria-label={`Ver foto ${index + 1}`}>
