@@ -56,6 +56,12 @@ drop policy if exists "productos: borrar solo admin" on public.products;
 create policy "productos: borrar solo admin" on public.products
   for delete to authenticated using (public.is_admin());
 
+-- Precio en promoción (opcional). Si existe y es menor que `price`, es el que se cobra.
+alter table public.products add column if not exists sale_price integer;
+alter table public.products drop constraint if exists products_sale_price_check;
+alter table public.products add constraint products_sale_price_check
+  check (sale_price is null or (sale_price > 0 and sale_price < price));
+
 -- 3. Ajustes de la tienda (una sola fila) -------------------------------------
 create table if not exists public.settings (
   id integer primary key default 1 check (id = 1),

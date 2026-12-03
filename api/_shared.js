@@ -1,7 +1,7 @@
 // Utilidades de las funciones de Vercel. El prefijo "_" evita que sea una ruta pública.
 import { cleanSiteUrl, imagePublicUrl } from '../src/lib/seo.js';
 
-const FIELDS = 'id,name,description,price,category,sizes,colors,images,available,created_at';
+const FIELDS = 'id,name,description,price,sale_price,category,sizes,colors,images,available,created_at';
 
 export const siteUrl = () => cleanSiteUrl(process.env.SITE_URL || process.env.VITE_SITE_URL);
 

@@ -1,6 +1,6 @@
 // SEO compartido entre el navegador y las funciones de Vercel (api/).
 // Solo funciones puras: nada aquí puede depender del DOM ni de `import.meta`.
-import { formatPrice } from './format.js';
+import { currentPrice, formatPrice } from './format.js';
 
 export const SITE_NAME = 'Chilling';
 export const DEFAULT_SITE_URL = 'https://chilling-page.vercel.app';
@@ -31,7 +31,7 @@ export const imagePublicUrl = (supabaseUrl, path) =>
   `${String(supabaseUrl).replace(/\/+$/, '')}/storage/v1/object/public/product-images/${path}`;
 
 export function productDescription(product) {
-  const parts = [`${product.name} de Chilling a ${formatPrice(product.price)} COP.`];
+  const parts = [`${product.name} de Chilling a ${formatPrice(currentPrice(product))} COP.`];
   if (product.description) parts.push(truncate(product.description, 90).replace(/[.…!?]*$/, '.'));
   parts.push(`Talla ${product.sizes.join(', ')}.`);
   if (product.colors.length) parts.push(`Colores: ${product.colors.join(', ')}.`);
@@ -84,7 +84,7 @@ export function productJsonLd(product, siteUrl, imageUrl) {
       '@type': 'Offer',
       url,
       priceCurrency: 'COP',
-      price: product.price,
+      price: currentPrice(product),
       itemCondition: 'https://schema.org/NewCondition',
       availability: product.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       seller: { '@type': 'Organization', name: SITE_NAME },

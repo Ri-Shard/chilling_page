@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { useCart } from '../context/CartContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { formatPrice } from '../lib/format.js';
+import { currentPrice } from '../lib/format.js';
+import Price from '../components/Price.jsx';
 import { repo } from '../lib/repo/index.js';
 import { breadcrumbJsonLd, productDescription, productJsonLd } from '../lib/seo.js';
 import { SITE_URL, useSeo } from '../lib/useSeo.js';
@@ -43,7 +44,7 @@ function ProductView({ product }) {
     image: product.images[0] ? repo.imageUrl(product.images[0]) : undefined,
     imageAlt: product.name,
     type: 'product',
-    price: product.price,
+    price: currentPrice(product),
     jsonLd: [productJsonLd(product, SITE_URL, repo.imageUrl), breadcrumbJsonLd(product, SITE_URL)],
   });
   const only = (list) => (list.length === 1 ? list[0] : '');
@@ -118,7 +119,7 @@ function ProductView({ product }) {
       <form className="product-info" onSubmit={handleSubmit}>
         <p className="muted">{product.category}</p>
         <h1>{product.name}</h1>
-        <p className="product-price">{formatPrice(product.price)}</p>
+        <Price product={product} className="product-price" />
         {product.description && <p className="description">{product.description}</p>}
 
         {product.available ? (
