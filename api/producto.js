@@ -2,6 +2,7 @@
 // estructurados de la prenda ya escritos en el HTML. Los buscadores y las vistas
 // previas de WhatsApp o Instagram no ejecutan JavaScript, así que sin esto verían
 // la misma página genérica para todas las prendas.
+import { currentPrice } from '../src/lib/format.js';
 import { breadcrumbJsonLd, injectHead, pageSeo, productDescription, productJsonLd, UUID } from '../src/lib/seo.js';
 import { getProduct, imageUrl, readIndexHtml, siteUrl } from './_shared.js';
 
@@ -53,7 +54,7 @@ export default async function handler(req, res) {
     image: product.images[0] ? imageUrl(product.images[0]) : undefined,
     imageAlt: product.name,
     type: 'product',
-    price: product.price,
+    price: currentPrice(product),
     jsonLd: [productJsonLd(product, base, imageUrl), breadcrumbJsonLd(product, base)],
   });
   send(res, 200, injectHead(html, seo), 'public, s-maxage=300, stale-while-revalidate=86400');

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PencilSimple, Plus, Trash } from '@phosphor-icons/react';
 import { useStore } from '../../context/StoreContext.jsx';
 import { repo } from '../../lib/repo/index.js';
-import { formatPrice } from '../../lib/format.js';
+import { currentPrice, formatPrice, isOnSale } from '../../lib/format.js';
 import ProductPhoto from '../../components/ProductPhoto.jsx';
 import ProductForm from './ProductForm.jsx';
 import SettingsForm from './SettingsForm.jsx';
@@ -108,7 +108,8 @@ export default function Dashboard() {
             <div className="admin-item">
               <strong>{product.name}</strong>
               <span className="muted">
-                {product.category}, {formatPrice(product.price)}
+                {product.category}, {formatPrice(currentPrice(product))}
+                {isOnSale(product) && ' (promo)'}
               </span>
               <label className="check">
                 <input

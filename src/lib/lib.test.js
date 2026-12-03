@@ -98,3 +98,13 @@ describe('guardar prenda con fotos', () => {
     expect(repo.removeImages.mock.calls).toEqual([[['nueva.jpg']]]);
   });
 });
+
+describe('precio en promo', () => {
+  const line = { productId: 'a', size: 'S', color: 'Negro', qty: 2 };
+  it('cobra el precio en promo si es menor', () => {
+    expect(resolveCart([line], [{ ...body, sale_price: 30000 }]).total).toBe(60000);
+  });
+  it('ignora una promo mayor o igual al precio normal', () => {
+    expect(resolveCart([line], [{ ...body, sale_price: 45000 }]).total).toBe(90000);
+  });
+});

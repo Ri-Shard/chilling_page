@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useStore } from '../context/StoreContext.jsx';
-import { formatPrice } from '../lib/format.js';
+import Price from '../components/Price.jsx';
 import { HOME_DESCRIPTION, HOME_TITLE, organizationJsonLd } from '../lib/seo.js';
 import { SITE_URL, useSeo } from '../lib/useSeo.js';
 import ProductPhoto from '../components/ProductPhoto.jsx';
@@ -12,7 +12,7 @@ function ProductCard({ product }) {
       <Link to={`/producto/${product.id}`} className="card">
         <ProductPhoto image={product.images[0]} alt={product.name} />
         <span className="card-name">{product.name}</span>
-        <span className="card-price">{formatPrice(product.price)}</span>
+        <Price product={product} className="card-price" />
         {!product.available && <span className="sold-out">Agotado</span>}
       </Link>
     </li>

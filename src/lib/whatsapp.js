@@ -1,4 +1,4 @@
-import { formatPrice } from './format.js';
+import { currentPrice, formatPrice } from './format.js';
 
 export function buildOrderMessage({ items, total }, customer, origin) {
   const products = items.map((item, index) => {
@@ -8,7 +8,7 @@ export function buildOrderMessage({ items, total }, customer, origin) {
     return [
       `${index + 1}. *${item.product.name}*`,
       options,
-      `${item.qty} x ${formatPrice(item.product.price)} = ${formatPrice(item.subtotal)}`,
+      `${item.qty} x ${formatPrice(currentPrice(item.product))} = ${formatPrice(item.subtotal)}`,
       `${origin}/producto/${item.productId}`,
     ].join('\n');
   });

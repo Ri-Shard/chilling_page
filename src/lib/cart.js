@@ -1,3 +1,5 @@
+import { currentPrice } from './format.js';
+
 // El carrito guarda solo qué se eligió. El precio y la disponibilidad se leen
 // siempre del catálogo actual, para no enviar pedidos con datos viejos.
 
@@ -40,7 +42,7 @@ export function resolveCart(lines, products) {
       key: lineKey(line),
       product,
       problem,
-      subtotal: problem ? 0 : product.price * line.qty,
+      subtotal: problem ? 0 : currentPrice(product) * line.qty,
     };
   });
   return {

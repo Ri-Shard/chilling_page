@@ -73,6 +73,7 @@ export default function ProductForm({ product, categories, onDone, onCancel }) {
   const [form, setForm] = useState(() => ({
     name: product?.name ?? '',
     price: product ? String(product.price) : '',
+    salePrice: product?.sale_price ? String(product.sale_price) : '',
     category: product?.category ?? '',
     description: product?.description ?? '',
     sizes: product?.sizes ?? [],
@@ -114,6 +115,7 @@ export default function ProductForm({ product, categories, onDone, onCancel }) {
     });
 
   const price = parsePrice(form.price);
+  const salePrice = parsePrice(form.salePrice);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -121,12 +123,13 @@ export default function ProductForm({ product, categories, onDone, onCancel }) {
     const sizes = parseList([...form.sizes, form.otherSizes].join(','));
     if (!form.name.trim() || !form.category.trim()) return setError('Escribe el nombre y la categoría.');
     if (!price) return setError('Escribe un precio mayor que cero.');
+    if (salePrice && salePrice >= price) return setError('El precio en promo debe ser menor que el precio normal.');
     if (!sizes.length) return setError('Elige al menos una talla.');
     if (!photos.length) return setError('Agrega al menos una foto.');
 
     setSaving(true);
     setError('');
-    const { otherSizes, ...fields } = form;
+    const { otherSizes, salePrice: _sale, ...fields } = form;
     try {
       await saveProductWithImages(
         repo,
@@ -137,6 +140,7 @@ export default function ProductForm({ product, categories, onDone, onCancel }) {
           category: form.category.trim(),
           description: form.description.trim(),
           price,
+          sale_price: salePrice || null,
           sizes,
           colors: parseList(form.colors),
         },
@@ -173,6 +177,17 @@ export default function ProductForm({ product, categories, onDone, onCancel }) {
           <input {...field('price')} inputMode="numeric" maxLength={11} placeholder="Ej: 45000" />
           <small className="muted">{price ? formatPrice(price) : ' '}</small>
         </label>
+        <label>
+          <span>
+            Precio en promo <span className="muted">(opcional)</span>
+          </span>
+          <input {...field('salePrice')} inputMode="numeric" maxLength={11} placeholder="Ej: 35000" />
+          <small className="muted">
+            {salePrice ? formatPrice(salePrice) : 'Déjalo vacío para quitar la promo'}
+          </small>
+        </label>
+      </div>
+      <div className="form-row">
         <label>
           Categoría
           <input {...field('category')} list="categories" maxLength={40} />
