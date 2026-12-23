@@ -29,7 +29,7 @@ function CartLine({ item }) {
       <ProductPhoto image={item.product?.images[0]} alt={name} className="cart-thumb" />
       <div className="cart-line-body">
         {item.product ? (
-          <Link to={`/producto/${item.productId}`} onClick={close} className="cart-line-name">
+          <Link to={`/producto/${item.product.slug}`} onClick={close} className="cart-line-name">
             {name}
           </Link>
         ) : (

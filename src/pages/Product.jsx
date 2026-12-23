@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { useCart } from '../context/CartContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { currentPrice } from '../lib/format.js';
+import { findProduct } from '../lib/slug.js';
 import Price from '../components/Price.jsx';
 import { repo } from '../lib/repo/index.js';
 import { breadcrumbJsonLd, productDescription, productJsonLd } from '../lib/seo.js';
@@ -25,9 +26,9 @@ function Options({ legend, name, options, value, onChange }) {
   );
 }
 
-function MissingProductSeo({ id }) {
+function MissingProductSeo({ slug }) {
   useSeo({
-    path: `/producto/${encodeURIComponent(id)}`,
+    path: `/producto/${encodeURIComponent(slug)}`,
     title: 'Prenda no disponible | Chilling',
     description: 'Esta prenda ya no está en el catálogo de Chilling.',
     noindex: true,
@@ -38,7 +39,7 @@ function MissingProductSeo({ id }) {
 function ProductView({ product }) {
   const { add } = useCart();
   useSeo({
-    path: `/producto/${product.id}`,
+    path: `/producto/${product.slug}`,
     title: `${product.name} | Chilling Valledupar`,
     description: productDescription(product),
     image: product.images[0] ? repo.imageUrl(product.images[0]) : undefined,
@@ -144,13 +145,16 @@ function ProductView({ product }) {
 }
 
 export default function Product() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const { status, products, reload } = useStore();
-  const product = products.find((item) => item.id === id);
+  const product = findProduct(products, slug);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [id]);
+  }, [product?.id]);
+
+  // Enlaces antiguos con el id: se cambian por la dirección con el nombre.
+  if (product && product.slug !== slug) return <Navigate to={`/producto/${product.slug}`} replace />;
 
   return (
     <div className="wrap product-page">
@@ -171,7 +175,7 @@ export default function Product() {
           <ProductView key={product.id} product={product} />
         ) : (
           <>
-            <MissingProductSeo id={id} />
+            <MissingProductSeo slug={slug} />
             <p className="empty">Esta prenda ya no está en el catálogo.</p>
           </>
         ))}

@@ -10,8 +10,6 @@ export const HOME_TITLE = 'Chilling | Bodys, tops y básicos en Valledupar';
 export const HOME_DESCRIPTION =
   'Tienda de ropa Chilling en Valledupar: bodys, tops y básicos con envíos a toda Colombia. Elige tu talla y color, arma tu carrito y pide por WhatsApp.';
 
-export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export const cleanSiteUrl = (value) => String(value || DEFAULT_SITE_URL).trim().replace(/\/+$/, '');
 
 export const escapeHtml = (value) =>
@@ -68,7 +66,7 @@ export function organizationJsonLd(siteUrl) {
 
 /** `imageUrl` convierte la ruta guardada en una URL pública. */
 export function productJsonLd(product, siteUrl, imageUrl) {
-  const url = `${siteUrl}/producto/${product.id}`;
+  const url = `${siteUrl}/producto/${product.slug}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -98,7 +96,7 @@ export function breadcrumbJsonLd(product, siteUrl) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: product.name, item: `${siteUrl}/producto/${product.id}` },
+      { '@type': 'ListItem', position: 2, name: product.name, item: `${siteUrl}/producto/${product.slug}` },
     ],
   };
 }
@@ -171,7 +169,7 @@ export function buildSitemap(siteUrl, products, imageUrl) {
     `  <url>\n    <loc>${escapeHtml(siteUrl)}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
     ...products.map((product) => {
       const images = product.images.map((path) => `\n    <image:image><image:loc>${escapeHtml(imageUrl(path))}</image:loc></image:image>`).join('');
-      return `  <url>\n    <loc>${escapeHtml(siteUrl)}/producto/${product.id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${images}\n  </url>`;
+      return `  <url>\n    <loc>${escapeHtml(siteUrl)}/producto/${product.slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${images}\n  </url>`;
     }),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`;

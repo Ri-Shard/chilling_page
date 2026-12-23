@@ -9,7 +9,7 @@ import ProductPhoto from '../components/ProductPhoto.jsx';
 function ProductCard({ product }) {
   return (
     <li>
-      <Link to={`/producto/${product.id}`} className="card">
+      <Link to={`/producto/${product.slug}`} className="card">
         <ProductPhoto image={product.images[0]} alt={product.name} />
         <span className="card-name">{product.name}</span>
         <Price product={product} className="card-price" />
@@ -30,7 +30,7 @@ function Hero({ product }) {
         </a>
       </div>
       {product ? (
-        <Link to={`/producto/${product.id}`} className="hero-photo">
+        <Link to={`/producto/${product.slug}`} className="hero-photo">
           <ProductPhoto image={product.images[0]} alt={product.name} eager />
         </Link>
       ) : (

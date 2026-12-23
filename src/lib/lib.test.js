@@ -4,7 +4,7 @@ import { normalizePhone, parseList, parsePrice } from './format.js';
 import { buildOrderMessage, whatsappUrl } from './whatsapp.js';
 import { saveProductWithImages } from './saveProductWithImages.js';
 
-const body = { id: 'a', name: 'Body Ana', price: 45000, sizes: ['S', 'M'], colors: ['Negro'], available: true };
+const body = { id: 'a', slug: 'body-ana', name: 'Body Ana', price: 45000, sizes: ['S', 'M'], colors: ['Negro'], available: true };
 const line = { productId: 'a', size: 'S', color: 'Negro', qty: 1 };
 
 describe('carrito', () => {
@@ -63,7 +63,7 @@ describe('pedido por WhatsApp', () => {
   it('incluye prendas, totales y datos, sin campos vacíos', () => {
     expect(message).toContain('*Body Ana*\nTalla S, Color Negro\n2 x $45.000 = $90.000');
     expect(message).toContain('*Subtotal: $90.000*');
-    expect(message).toContain('https://tienda.test/producto/a');
+    expect(message).toContain('https://tienda.test/producto/body-ana');
     expect(message).toContain('Ciudad: Valledupar');
     expect(message).not.toContain('Dirección');
   });

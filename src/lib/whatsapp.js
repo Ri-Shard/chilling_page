@@ -9,7 +9,7 @@ export function buildOrderMessage({ items, total }, customer, origin) {
       `${index + 1}. *${item.product.name}*`,
       options,
       `${item.qty} x ${formatPrice(currentPrice(item.product))} = ${formatPrice(item.subtotal)}`,
-      `${origin}/producto/${item.productId}`,
+      `${origin}/producto/${item.product.slug}`,
     ].join('\n');
   });
 

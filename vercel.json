@@ -15,7 +15,7 @@
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/producto/:id", "destination": "/api/producto?id=:id" },
+    { "source": "/producto/:slug", "destination": "/api/producto?slug=:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

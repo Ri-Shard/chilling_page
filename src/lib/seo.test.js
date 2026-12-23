@@ -8,13 +8,13 @@ import {
   productJsonLd,
   safeJson,
   truncate,
-  UUID,
 } from './seo.js';
 
 const SITE = 'https://tienda.test';
 const product = {
   id: '002e0afb-8424-454c-a731-2317b9506810',
   name: 'Body "Strapless" <b>',
+  slug: 'body-strapless-b',
   description: 'tela polilicra doble',
   price: 35000,
   category: 'Body',
@@ -64,7 +64,7 @@ describe('seo', () => {
   it('reemplaza las etiquetas viejas y escapa el contenido', () => {
     const seo = pageSeo({
       siteUrl: SITE,
-      path: `/producto/${product.id}`,
+      path: `/producto/${product.slug}`,
       title: `${product.name} | Chilling`,
       description: productDescription(product),
       jsonLd: [productJsonLd(product, SITE, imageUrl)],
@@ -73,7 +73,7 @@ describe('seo', () => {
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html.match(/rel="canonical"/g)).toHaveLength(1);
     expect(html.match(/application\/ld\+json/g)).toHaveLength(1);
-    expect(html).toContain(`href="${SITE}/producto/${product.id}"`);
+    expect(html).toContain(`href="${SITE}/producto/${product.slug}"`);
     expect(html).not.toContain('viejo');
     expect(html).toContain('<meta charset="UTF-8" />');
     expect(html).toContain('Body &quot;Strapless&quot; &lt;b&gt;');
@@ -92,13 +92,8 @@ describe('seo', () => {
   it('genera un sitemap con portada, prendas y fotos', () => {
     const xml = buildSitemap(SITE, [product], imageUrl);
     expect(xml).toContain(`<loc>${SITE}/</loc>`);
-    expect(xml).toContain(`<loc>${SITE}/producto/${product.id}</loc>`);
+    expect(xml).toContain(`<loc>${SITE}/producto/${product.slug}</loc>`);
     expect(xml).toContain(`<image:loc>${SITE}/img/a.jpg</image:loc>`);
     expect(xml).not.toContain('lastmod');
-  });
-
-  it('solo acepta identificadores UUID', () => {
-    expect(UUID.test(product.id)).toBe(true);
-    expect(UUID.test("1' or '1'='1")).toBe(false);
   });
 });

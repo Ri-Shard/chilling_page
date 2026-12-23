@@ -1,4 +1,5 @@
 import { buildSitemap } from '../src/lib/seo.js';
+import { withSlugs } from '../src/lib/slug.js';
 import { imageUrl, listProducts, siteUrl } from './_shared.js';
 
 export default async function handler(req, res) {
@@ -14,5 +15,5 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   }
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.status(200).send(buildSitemap(siteUrl(), products, imageUrl));
+  res.status(200).send(buildSitemap(siteUrl(), withSlugs(products), imageUrl));
 }

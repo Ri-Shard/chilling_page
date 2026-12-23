@@ -26,11 +26,6 @@ async function query(search) {
 
 export const listProducts = () => query(`select=${FIELDS}&order=created_at.desc`);
 
-export async function getProduct(id) {
-  const [product] = await query(`select=${FIELDS}&id=eq.${encodeURIComponent(id)}&limit=1`);
-  return product ?? null;
-}
-
 /** El index.html compilado, tal como lo sirve este mismo despliegue. */
 export async function readIndexHtml(req) {
   const host = req.headers['x-forwarded-host'] || req.headers.host;

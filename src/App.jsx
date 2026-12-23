@@ -16,7 +16,7 @@ export default function App() {
           <Routes>
             <Route element={<StoreLayout />}>
               <Route index element={<Home />} />
-              <Route path="producto/:id" element={<Product />} />
+              <Route path="producto/:slug" element={<Product />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
             <Route
